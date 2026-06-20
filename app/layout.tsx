@@ -1,28 +1,28 @@
 import type { Metadata } from "next";
 import { ThemeProvider } from "@/components/theme-provider";
 
-import { Merriweather, Roboto, Playfair_Display } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Footer from "@/components/footer";
-import Spline from "@splinetool/react-spline";
-import { Chatbot } from "@/components/chatbot";
 
-const merriweather = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "700", "900"],
-  variable: "--font-merriweather",
-});
-
-const roboto = Roboto({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "700"],
-  variable: "--font-roboto",
+const sfui = localFont({
+  src: "./fonts/SFUIText-Regular.ttf",
+  variable: "--font-sfui",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Ziggy Baker",
-  description: "A personal portfolio and blog for Ziggy Baker",
-  keywords: ["Next.js", "React", "Web Development", "Portfolio", "Blog"],
+  title: "Ziggy Baker — Forward-Deployed Engineer",
+  description:
+    "Ziggy Baker — Forward-Deployed Engineer working at the seam of applied AI and shipped product.",
+  keywords: [
+    "Forward-Deployed Engineer",
+    "Applied AI",
+    "Next.js",
+    "React",
+    "Machine Learning",
+    "Portfolio",
+  ],
   authors: [{ name: "Ziggy Baker" }],
   creator: "Ziggy Baker",
   openGraph: {
@@ -30,23 +30,23 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://www.ziggybaker.com",
     siteName: "Ziggy Baker",
-    title: "Ziggy Baker - Web Developer & Designer",
+    title: "Ziggy Baker — Forward-Deployed Engineer",
     description:
-      "Personal portfolio and blog of Ziggy Baker, showcasing web development projects and insights.",
+      "Forward-Deployed Engineer building production multimodal AI systems, agentic workflows, and the evaluation harnesses that keep them reliable.",
     images: [
       {
         url: "https://www.ziggybaker.com/hero.png",
         width: 1200,
         height: 630,
-        alt: "Ziggy Baker - Web Developer & Designer",
+        alt: "Ziggy Baker — Forward-Deployed Engineer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ziggy Baker - Web Developer & Designer",
+    title: "Ziggy Baker — Forward-Deployed Engineer",
     description:
-      "Personal portfolio and blog of Ziggy Baker, showcasing web development projects and insights.",
+      "Forward-Deployed Engineer building production multimodal AI systems, agentic workflows, and the evaluation harnesses that keep them reliable.",
     images: ["https://www.ziggybaker.com/hero.png"],
     creator: "@ziggybaker",
   },
@@ -63,33 +63,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark" style={{ colorScheme: "dark" }} suppressHydrationWarning>
       <body
-        className={`${merriweather.variable} ${roboto.variable} relative antialiased  min-w-screen min-h-screen flex-col w-full flex items-center `}
+        className={`${sfui.variable} relative antialiased min-w-screen min-h-screen flex-col w-full flex items-center`}
       >
-        {/* <div className="hidden lg:block absolute w-full h-full inset-0 pointer-events-none z-[99] opacity-50 ">
-          <Spline scene="https://prod.spline.design/JvxDxrgG4xZHSOLV/scene.splinecode" />
-        </div> */}
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
-          enableSystem
+          forcedTheme="dark"
+          enableSystem={false}
           disableTransitionOnChange
         >
           {children}
           <Footer />
-          <Chatbot
-            attentionText="Lets talk!"
-            avatarSrc="/avatar.png"
-            title="Ziggy Baker"
-            initialMessage={`
-Hi! I'm Ziggy's virtual clone 👋. I can share all about my work experience, technical skills, education, and projects I've worked on.
-
-If you'd like to dive into something specific, just let me know!
-
-Note: I was built using a large language model, so I can hallucinate, make mistakes and be wrong. 
-            `}
-          />
         </ThemeProvider>
       </body>
     </html>

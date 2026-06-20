@@ -1,14 +1,11 @@
 "use client";
 
-import { Switch } from "@/components/ui/switch";
 import Spline from "@splinetool/react-spline";
-import { ThemeProvider, useTheme } from "next-themes";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 
 export default function Home() {
-  const { theme, setTheme } = useTheme();
 
   return (
     <div className="w-full flex flex-col space-y-16 max-w-screen-md relative pb-32">
@@ -30,11 +27,6 @@ export default function Home() {
       <section className="px-4 flex flex-col relative space-y-6">
         <div className="flex space-x-4 items-center">
           <h1 className="text-4xl font-semibold">React Paint</h1>
-          <Switch
-            className="mt-2"
-            checked={theme === "dark"}
-            onCheckedChange={(checked) => setTheme(checked ? "dark" : "light")}
-          />
         </div>
         <p className="text-sm mb-8 font-medium ">
           React Paint is a powerful React extension built on top of Fabric.js,

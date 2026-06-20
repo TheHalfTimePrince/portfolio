@@ -9,7 +9,7 @@ const Footer = () => {
       <div className="relative w-full h-full flex justify-center items-center">
         {/* <BackgroundBeamsMain /> */}
         <p className="text-xs font-medium bg-background px-3 py-2 rounded-full shadow-sm dark:shadow-white/5">
-          © 2024 Ziggy Baker
+          © 2026 Ziggy Baker
         </p>
       </div>
     </div>

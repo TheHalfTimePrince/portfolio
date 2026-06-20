@@ -1,12 +1,9 @@
 "use client";
 
-import { Switch } from "@/components/ui/switch";
-import { useTheme } from "next-themes";
 import Image from "next/image";
 import Link from "next/link";
 
 export default function Home() {
-  const { theme, setTheme } = useTheme();
 
   return (
     <div className="w-full flex flex-col space-y-16 max-w-screen-md relative pb-32">
@@ -28,11 +25,6 @@ export default function Home() {
       <section className="px-4 flex flex-col relative space-y-6 ">
         <div className="flex space-x-4 items-center">
           <h1 className="text-4xl font-semibold">Apis4Tokens</h1>
-          <Switch
-            className="mt-2"
-            checked={theme === "dark"}
-            onCheckedChange={(checked) => setTheme(checked ? "dark" : "light")}
-          />
         </div>
         <p className="text-sm mb-8 font-medium ">
           Apis4Tokens is a starter template for building an API marketplace using Next.js.
